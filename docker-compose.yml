@@ -1,0 +1,13 @@
+services:
+  retina-ai:
+    build: .
+    image: retina-ai:latest
+    container_name: retina-ai
+    ports:
+      - "6080:6080"          # open http://localhost:6080
+    volumes:
+      - ./data:/app/data     # your images, exported reports and patient records
+    environment:
+      - SCREEN_RESOLUTION=1600x900x24
+    shm_size: "1gb"
+    restart: unless-stopped

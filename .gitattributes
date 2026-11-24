@@ -1,0 +1,6 @@
+# Track large Keras model weights with Git LFS so the repo pushes cleanly to GitHub
+*.keras filter=lfs diff=lfs merge=lfs -text
+
+# Keep shell scripts LF so Docker on Windows doesn't hit CRLF errors
+*.sh text eol=lf
+*.bat text eol=crlf

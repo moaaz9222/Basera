@@ -1,0 +1,16 @@
+.git
+.github
+.vscode
+.idea
+**/__pycache__
+**/*.pyc
+retina_env/
+venv/
+.venv/
+_archive/
+data/
+docs/
+*.md
+*.bat
+*.sh
+!docker/entrypoint.sh

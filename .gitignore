@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+retina_env/
+.venv/
+venv/
+env/
+
+# Runtime / patient data (never commit patient records or reports!)
+data/
+*.csv
+*_report.txt
+
+# Local archive of legacy/private files
+_archive/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
