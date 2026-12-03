@@ -9,6 +9,7 @@
 [![PyQt6](https://img.shields.io/badge/UI-PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![IEEE Xplore](https://img.shields.io/badge/IEEE_Xplore-Published_ITC_Egypt_2026-00629B?logo=ieee&logoColor=white)](https://ieeexplore.ieee.org/document/11765333)
 
 <br>
 
@@ -131,6 +132,33 @@ python -m retina_ai predict samples/sample_01.jpg samples/sample_04.png --top 5
 | Original Scan + HUD | Frangi Vessel Segmentation Overlay |
 | :---: | :---: |
 | ![Original Scan](docs/images/app_diagnostics.png) | ![Vessel Segmentation](docs/images/app_vessels.png) |
+
+---
+
+## 📄 Published IEEE Research & Benchmarks
+
+> **Published in IEEE Xplore (ITC-Egypt 2026):**
+> *"Basera: Structure-Aware Hybrid Explainable Retinal Disease Screening for Resource-Limited Settings"* — Amal Eldesoky, Moaaz Yasser, Paula Samy Oza, Ahmed Mahmoud, Omar Mekki, Manar Fathy Al-Sayed.
+> 🔗 **[Read Full Paper on IEEE Xplore](https://ieeexplore.ieee.org/document/11765333)**
+
+| Benchmark Metric | Baseline / Before | Basera Ensemble | Notes |
+| :--- | :---: | :---: | :--- |
+| **Overall Disease-Risk Triage AUC** | — | **0.946 AUC** | Evaluated across 3,200 fundus images (RFMiD) |
+| **46-Pathology Mean AUC** | 0.689 | **0.744 AUC** | 4-tier EfficientNet + DenseNet ensemble with Binary Focal Loss |
+| **Rare Pathology (Asteroid Hyalosis)** | 0.773 | **0.986 AUC** | Max-override fusion from specialized rare-disease detector |
+| **Edge CPU Optimization** | — | **< 3s / 45 MB** | INT8 quantization + ONNX Runtime deployment target |
+
+```mermaid
+flowchart LR
+    A[Fundus Image 224x224] --> B[Standard RGB / 255]
+    A --> C[LAB CLAHE Enhancement]
+    B --> D[EfficientNet-B0 Base<br/>Disease Risk]
+    B --> E[DenseNet-121 Oversampled<br/>46-Pathology Backbone]
+    B --> F[DenseNet-121 Sniper<br/>9 Rare Pathologies]
+    C --> G[DenseNet-121 Scavenger<br/>Subtle Findings]
+    D & E & F & G --> H[Max-Override Ensemble Fusion]
+    H --> I[Grad-CAM Heatmap + Frangi Vessels + Triage Report]
+```
 
 ---
 
