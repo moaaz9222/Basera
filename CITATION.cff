@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use Basera in your research, please cite our IEEE Xplore publication."
+title: "Basera: Structure-Aware Hybrid Explainable Retinal Disease Screening for Resource-Limited Settings"
+type: software
+authors:
+  - family-names: Eldesoky
+    given-names: Amal
+  - family-names: Yasser
+    given-names: Moaaz
+  - family-names: Oza
+    given-names: Paula Samy
+  - family-names: Mahmoud
+    given-names: Ahmed
+  - family-names: Mekki
+    given-names: Omar
+  - family-names: Al-Sayed
+    given-names: Manar Fathy
+year: 2026
+url: "https://ieeexplore.ieee.org/document/11765333"
+repository-code: "https://github.com/moaaz9222/Basera"
+license: MIT

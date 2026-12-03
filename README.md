@@ -1,9 +1,12 @@
 <div align="center">
 
-# 👁️ Retina AI — Ophthalmic Diagnostic Station
+![Basera Hero Banner](docs/images/hero_banner.svg)
+
+# 👁️ Basera (Retina AI) — Ophthalmic Diagnostic Station
 
 **Offline multi-label retinal disease screening from fundus photographs using a 4-model Deep Learning ensemble, lesion heatmaps, and Frangi vascular segmentation.**
 
+[![CI](https://github.com/moaaz9222/Basera/actions/workflows/ci.yml/badge.svg)](https://github.com/moaaz9222/Basera/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.20-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![PyQt6](https://img.shields.io/badge/UI-PyQt6-41CD52?logo=qt&logoColor=white)](https://www.riverbankcomputing.com/software/pyqt/)
@@ -179,6 +182,10 @@ Retina AI was trained on the **RFMiD (Retinal Fundus Multi-Disease Image Dataset
 3. Max-fuse the **Sniper** probabilities onto its 9 rare target classes.
 4. Max-fuse the **Scavenger (CLAHE)** probabilities onto its 5 subtle target classes.
 5. Rank all findings by confidence and flag `CRITICAL` when `Disease_Risk > 50%`.
+
+### IEEE System Architecture
+
+![Basera IEEE Architecture](docs/images/ieee_architecture.png)
 
 *(Note: The original training notebooks are not included in this repository; the pretrained `.keras` weights in `models/` are ready for immediate offline inference.)*
 
